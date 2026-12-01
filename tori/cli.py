@@ -239,9 +239,8 @@ async def _read_price(c) -> str:
     from . import page
 
     return await c.eval(page.wrap("""
-      const nums = __all(e => e.tagName === 'INPUT' && e.type === 'number'
-                          && e.getBoundingClientRect().width > 0);
-      return nums.length ? nums[0].value : null;
+      const el = __numberField('Hinta');
+      return el ? el.value : null;
     """))
 
 
