@@ -84,16 +84,17 @@ so on those the write went: price → `Korkeus`, postcode → `Leveys`. Nothing
 errors, nothing looks wrong in the form (the boxes show the numbers that were
 typed), and the damage is only visible in the stored ad.
 
-Live example — ad 48645829 (*IKEA LACK -sohvapöytä*), meant to be 10 € at 02230:
+Live example — ad 48645829 (*IKEA LACK -sohvapöytä*), meant to be 10 € at the
+pickup postcode:
 
 ```
 height: 10        ← the price
-width:  2230      ← the postcode, leading zero dropped
-address.postalcode: 02650   ← the profile default, because Postinumero was never filled
+width:  <postcode as a number>   ← the postcode, leading zero dropped
+address.postalcode: <profile default>   ← because Postinumero was never filled
 ```
 
-So the listing read **"Korkeus 10 cm, Leveys 2230 cm"** and sat in the seller's
-*profile* location (Pohjois-Leppävaara) instead of Matinkylä. The price itself
+So the listing read **"Korkeus 10 cm"** with the postcode as its *Leveys* in cm,
+and sat in the seller's *profile* location instead of the pickup area. The price itself
 survived only because it is patched into the save request (§0).
 
 **The fix.** Address numeric fields by their visible label. Tori's numeric inputs
@@ -109,13 +110,13 @@ which is why a missing dimension field is a warning, not a failure.
 trusted:
 
 ```bash
-python -m tori.cli fix-fields --ad 48645829 --postcode 02230 \
-    --postalname "Espoo, Matinkylä, Uusimaa" --lat 60.155226521 --lon 24.746018667 \
+python -m tori.cli fix-fields --ad 48645829 --postcode <postcode> \
+    --postalname "<City, District, Region>" --lat <latitude> --lon <longitude> \
     --height 45 --width 92 --depth 55
 ```
 
-Verified: 48645829 now reads `height 45, width 92, depth 55`, address 02230
-Matinkylä, price unchanged at 10 €.
+Verified: 48645829 now reads `height 45, width 92, depth 55`, the address at
+the pickup postcode, price unchanged at 10 €.
 
 **Always read the stored ad back** (`GET /recommerce/create/api/item/<ad>`) after
 publishing — price, `address.postalcode` and the dimension trio. The form is not

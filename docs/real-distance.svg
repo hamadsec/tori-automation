@@ -1,0 +1,51 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 400" width="960" height="400" font-family="-apple-system, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" role="img" aria-labelledby="t">
+  <title id="t">Two listings both say Helsinki: the one whose own map pin is inside your radius goes on the shortlist, and the far one is kept but marked excluded</title>
+  <defs>
+    <marker id="arrow" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto">
+      <path d="M0,0 L10,5 L0,10 z" fill="#9AA0A6"/>
+    </marker>
+    <filter id="shadow" x="-10%" y="-10%" width="120%" height="130%">
+      <feDropShadow dx="0" dy="2" stdDeviation="4" flood-color="#3C4043" flood-opacity="0.12"/>
+    </filter>
+  </defs>
+
+  <rect width="960" height="400" rx="24" fill="#F6F8FC"/>
+
+  <text x="480" y="48" font-size="20" font-weight="700" fill="#202124" text-anchor="middle">Two shoe racks. Both say Helsinki.</text>
+  <text x="480" y="72" font-size="14" fill="#5F6368" text-anchor="middle">Only one is near you.</text>
+
+  <!-- the two listings -->
+  <g filter="url(#shadow)" fill="#FFFFFF">
+    <rect x="80" y="96" width="340" height="84" rx="14"/>
+    <rect x="540" y="96" width="340" height="84" rx="14"/>
+  </g>
+  <text x="104" y="130" font-size="14" font-weight="600" fill="#202124">Kenkäteline</text>
+  <text x="396" y="130" font-size="14" font-weight="700" fill="#202124" text-anchor="end">20 €</text>
+  <text x="104" y="156" font-size="13" fill="#5F6368">Helsinki</text>
+  <text x="564" y="130" font-size="14" font-weight="600" fill="#202124">Kenkäteline</text>
+  <text x="856" y="130" font-size="14" font-weight="700" fill="#202124" text-anchor="end">15 €</text>
+  <text x="564" y="156" font-size="13" fill="#5F6368">Helsinki</text>
+
+  <g stroke="#9AA0A6" stroke-width="2.5" stroke-linecap="round" fill="none">
+    <line x1="250" y1="186" x2="250" y2="210" marker-end="url(#arrow)"/>
+    <line x1="710" y1="186" x2="710" y2="210" marker-end="url(#arrow)"/>
+    <line x1="250" y1="256" x2="250" y2="280" marker-end="url(#arrow)"/>
+    <line x1="710" y1="256" x2="710" y2="280" marker-end="url(#arrow)"/>
+  </g>
+
+  <!-- verdicts -->
+  <rect x="100" y="216" width="300" height="34" rx="17" fill="#188038" fill-opacity="0.12"/>
+  <text x="250" y="238" font-size="13" font-weight="600" fill="#137333" text-anchor="middle">✓  3.3 km away: inside your radius</text>
+  <rect x="560" y="216" width="300" height="34" rx="17" fill="#D93025" fill-opacity="0.12"/>
+  <text x="710" y="238" font-size="13" font-weight="600" fill="#B3261E" text-anchor="middle">✕  9.8 km away: outside your radius</text>
+
+  <!-- results -->
+  <g filter="url(#shadow)">
+    <rect x="130" y="286" width="240" height="44" rx="12" fill="#FFFFFF"/>
+    <rect x="590" y="286" width="240" height="44" rx="12" fill="#FFFFFF"/>
+  </g>
+  <text x="250" y="313" font-size="14" font-weight="600" fill="#202124" text-anchor="middle">On your shortlist</text>
+  <text x="710" y="313" font-size="14" font-weight="600" fill="#B3261E" text-anchor="middle">Kept, marked excluded</text>
+
+  <text x="480" y="368" font-size="13" fill="#5F6368" text-anchor="middle">Each distance is measured from the listing's own map pin, not from the name of its city.</text>
+</svg>
